@@ -7,8 +7,10 @@ export namespace Agent00 {
   }
 
   export function getCommand(_state: STATE): COMMAND {
-    console.log(_state);
-    console.log("test hi :3");
+    console.log("test hi");
+    console.log("State: ", JSON.stringify(_state, null, 2));
+    const names: string[] = Object.keys(_state);
+    console.log("Module names: ", names)
     const command: COMMAND = { module: "Chassis", method: "logDescription" };
     return command;
   }
