@@ -1,8 +1,15 @@
 export namespace Agent00 {
-  export function getCommand(_state: any): any {
+  interface STATE {
+    [module: string]: object
+  }
+  interface COMMAND {
+    module: string, method: string, data?: unknown
+  }
+
+  export function getCommand(_state: STATE): COMMAND {
     console.log(_state);
     console.log("test hi :3");
-    const command: any = {};
+    const command: COMMAND = { module: "Chassis", method: "logDescription" };
     return command;
   }
 }
